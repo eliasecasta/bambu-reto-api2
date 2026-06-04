@@ -1,0 +1,57 @@
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35m (119.7ms)[0m  [1m[35mCREATE DATABASE "bambu_reto_api_development" ENCODING = 'unicode' /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35m (81.0ms)[0m  [1m[35mCREATE DATABASE "bambu_reto_api_test" ENCODING = 'unicode' /*application='BambuRetoApi'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='BambuRetoApi'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT pg_try_advisory_lock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-05-21 19:39:25.402227', '2026-05-21 19:39:25.402229') RETURNING "key" /*application='BambuRetoApi'*/[0m
+Migrating to CreateCustomers (20260521193507)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE TABLE "customers" ("id" bigserial primary key, "name" character varying NOT NULL, "email" character varying NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_customers_on_email" ON "customers" ("email") /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260521193507') RETURNING "version" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'facturas@acme.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.2ms)[0m  [1m[32mINSERT INTO "customers" ("name", "email", "created_at", "updated_at") VALUES ('Acme Industries', 'facturas@acme.mx', '2026-05-21 19:39:25.482652', '2026-05-21 19:39:25.482652') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'contabilidad@elsol.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.1ms)[0m  [1m[32mINSERT INTO "customers" ("name", "email", "created_at", "updated_at") VALUES ('Tortillería El Sol', 'contabilidad@elsol.mx', '2026-05-21 19:39:25.485507', '2026-05-21 19:39:25.485507') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'pagos@cnorte.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.1ms)[0m  [1m[32mINSERT INTO "customers" ("name", "email", "created_at", "updated_at") VALUES ('Constructora Norte', 'pagos@cnorte.mx', '2026-05-21 19:39:25.488205', '2026-05-21 19:39:25.488205') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'admin@aurora.cafe' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.1ms)[0m  [1m[32mINSERT INTO "customers" ("name", "email", "created_at", "updated_at") VALUES ('Café Aurora', 'admin@aurora.cafe', '2026-05-21 19:39:25.491843', '2026-05-21 19:39:25.491843') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'facturacion@smb.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.1ms)[0m  [1m[32mINSERT INTO "customers" ("name", "email", "created_at", "updated_at") VALUES ('Servicios Médicos del Bajío', 'facturacion@smb.mx', '2026-05-21 19:39:25.494077', '2026-05-21 19:39:25.494077') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "customers" /*application='BambuRetoApi'*/[0m
+Started GET "/customers/1" for ::1 at 2026-05-21 13:39:48 -0600
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+Processing by CustomersController#show as */*
+  Parameters: {"id" => "1"}
+  [1m[36mCustomer Load (0.3ms)[0m  [1m[34mSELECT "customers".* FROM "customers" WHERE "customers"."id" = 1 LIMIT 1 /*action='show',application='BambuRetoApi',controller='customers'*/[0m
+  ↳ app/controllers/customers_controller.rb:3:in 'CustomersController#show'
+Completed 500 Internal Server Error in 47ms (ActiveRecord: 30.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant CustomersController::Order):
+  
+app/controllers/customers_controller.rb:4:in 'CustomersController#show'
