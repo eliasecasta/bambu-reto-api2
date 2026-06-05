@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Bambu Reto API - Orders",
+    "_postman_id": "bambu-reto-orders-collection",
+    "description": "Collection to test Orders API (create and list). Uses cents for money fields.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order\": {\n    \"customer_id\": 1,\n    \"status\": \"pending\",\n    \"discount_percentage\": 10,\n    \"line_items_attributes\": [\n      {\n        \"description\": \"Producto A\",\n        \"unit_price_cents\": 1000,\n        \"quantity\": 2,\n        \"discountable\": true\n      },\n      {\n        \"description\": \"Servicio B\",\n        \"unit_price_cents\": 500,\n        \"quantity\": 1,\n        \"discountable\": false\n      }\n    ]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

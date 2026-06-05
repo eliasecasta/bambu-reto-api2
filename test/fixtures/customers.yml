@@ -1,9 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  email: MyString
+  name: Customer One
+  email: one@example.com
 
 two:
-  name: MyString
-  email: MyString
+  name: Customer Two
+  email: two@example.com
