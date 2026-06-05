@@ -465,3 +465,64 @@ Processing by Api::V1::OrdersController#index as HTML
 Completed 200 OK in 17ms (Views: 0.4ms | ActiveRecord: 3.6ms (3 queries, 0 cached) | GC: 0.0ms)
 
 
+Started GET "/api/v1/orders" for ::1 at 2026-06-05 12:49:50 -0600
+Processing by Api::V1::OrdersController#index as JSON
+  [1m[36mOrder Count (2.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "orders" /*action='index',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/controllers/api/v1/orders_controller.rb:30:in 'Api::V1::OrdersController#index'
+  [1m[36mOrder Load (2.0ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."created_at" DESC LIMIT 25 OFFSET 0 /*action='index',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/controllers/api/v1/orders_controller.rb:33:in 'Enumerable#map'
+  [1m[36mLineItem Load (6.1ms)[0m  [1m[34mSELECT "line_items".* FROM "line_items" WHERE "line_items"."order_id" IN (3, 2, 1) /*action='index',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/controllers/api/v1/orders_controller.rb:33:in 'Enumerable#map'
+Completed 200 OK in 31ms (Views: 0.8ms | ActiveRecord: 10.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/orders" for ::1 at 2026-06-05 12:51:08 -0600
+Pagy::Backend not available
+Processing by Api::V1::OrdersController#create as JSON
+  Parameters: {"order" => {"customer_id" => 1, "status" => "pending", "discount_percentage" => 10, "line_items_attributes" => [{"description" => "Producto A", "unit_price_cents" => 1000, "quantity" => 2, "discountable" => true}, {"description" => "Servicio B", "unit_price_cents" => 500, "quantity" => 1, "discountable" => false}]}}
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mBEGIN /*action='create',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/services/orders/create.rb:97:in 'block in Orders::Create#persist'
+  [1m[36mOrder Create (56.7ms)[0m  [1m[32mINSERT INTO "orders" ("customer_id", "status", "discount_percentage", "subtotal_cents", "discount_cents", "total_cents", "created_at", "updated_at") VALUES (1, 'pending', 10, 2500, 200, 2300, '2026-06-05 18:51:10.144338', '2026-06-05 18:51:10.144338') RETURNING "id" /*action='create',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/services/orders/create.rb:97:in 'block in Orders::Create#persist'
+  [1m[36mLineItem Create (14.7ms)[0m  [1m[32mINSERT INTO "line_items" ("order_id", "description", "unit_price_cents", "quantity", "discountable", "subtotal_cents", "discount_cents", "total_cents", "created_at", "updated_at") VALUES (4, 'Producto A', 1000, 2, TRUE, 2000, 200, 1800, '2026-06-05 18:51:10.240617', '2026-06-05 18:51:10.240617') RETURNING "id" /*action='create',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/services/orders/create.rb:97:in 'block in Orders::Create#persist'
+  [1m[36mLineItem Create (1.5ms)[0m  [1m[32mINSERT INTO "line_items" ("order_id", "description", "unit_price_cents", "quantity", "discountable", "subtotal_cents", "discount_cents", "total_cents", "created_at", "updated_at") VALUES (4, 'Servicio B', 500, 1, FALSE, 500, 0, 500, '2026-06-05 18:51:10.264923', '2026-06-05 18:51:10.264923') RETURNING "id" /*action='create',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/services/orders/create.rb:97:in 'block in Orders::Create#persist'
+[ActiveJob] Enqueued ActionMailer::MailDeliveryJob (Job ID: 57f4ca8f-5e74-40ed-9521-c7fe8b7f437d) to Async(default) with arguments: "OrderMailer", "order_created", "deliver_now", {params: {order_id: 4}, args: []}
+[ActiveJob] ↳ app/services/orders/create.rb:99:in 'block in Orders::Create#persist'
+  [1m[36mTRANSACTION (13.9ms)[0m  [1m[35mCOMMIT /*action='create',application='BambuRetoApi',controller='orders'*/[0m
+  ↳ app/services/orders/create.rb:95:in 'Orders::Create#persist'
+Completed 201 Created in 776ms (Views: 1.5ms | ActiveRecord: 131.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d] Performing ActionMailer::MailDeliveryJob (Job ID: 57f4ca8f-5e74-40ed-9521-c7fe8b7f437d) from Async(default) enqueued at 2026-06-05T18:51:10.566177154Z with arguments: "OrderMailer", "order_created", "deliver_now", {params: {order_id: 4}, args: []}
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   [1m[36mOrder Load (5.7ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."id" = 4 LIMIT 1 /*application='BambuRetoApi',job='ActionMailer%3A%3AMailDeliveryJob'*/[0m
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   ↳ app/mailers/order_mailer.rb:5:in 'OrderMailer#order_created'
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   [1m[36mCustomer Load (6.2ms)[0m  [1m[34mSELECT "customers".* FROM "customers" WHERE "customers"."id" = 1 LIMIT 1 /*application='BambuRetoApi',job='ActionMailer%3A%3AMailDeliveryJob'*/[0m
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   ↳ app/mailers/order_mailer.rb:6:in 'OrderMailer#order_created'
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   Rendering layout layouts/mailer.text.erb
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   Rendering order_mailer/order_created.text.erb within layouts/mailer
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   Rendered order_mailer/order_created.text.erb within layouts/mailer (Duration: 34.3ms | GC: 32.0ms)
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d]   Rendered layout layouts/mailer.text.erb (Duration: 37.0ms | GC: 32.0ms)
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d] OrderMailer#order_created: processed outbound mail in 834.6ms
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d] Delivered mail 6a231a9fbe598_6eff3d70-4af@THINKPADT14.mail (384.4ms)
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d] Date: Fri, 05 Jun 2026 12:51:11 -0600
+From: from@example.com
+To: facturas@acme.mx
+Message-ID: <6a231a9fbe598_6eff3d70-4af@THINKPADT14.mail>
+Subject: Orden recibida #4
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Hola,
+
+Hemos recibido tu orden con ID: 4.
+
+Total: 2300 centavos.
+
+Gracias.
+
+
+[ActiveJob] [ActionMailer::MailDeliveryJob] [57f4ca8f-5e74-40ed-9521-c7fe8b7f437d] Performed ActionMailer::MailDeliveryJob (Job ID: 57f4ca8f-5e74-40ed-9521-c7fe8b7f437d) from Async(default) in 1235.92ms

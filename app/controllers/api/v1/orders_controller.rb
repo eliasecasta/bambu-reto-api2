@@ -1,4 +1,11 @@
 class Api::V1::OrdersController < ApplicationController
+  # API controller for orders. This controller is intentionally thin and
+  # delegates business logic to service/query objects:
+  # - `Orders::Create` for creating orders
+  # - `Orders::Query` for listing and filtering orders
+
+  # Attempt to require Pagy backend; if not available we log and fallback
+  # to a simple limit/offset pagination implementation in `index`.
   begin
     require 'pagy/backend'
   rescue LoadError
@@ -7,6 +14,9 @@ class Api::V1::OrdersController < ApplicationController
 
   include Pagy::Backend if defined?(Pagy::Backend)
 
+  # POST /api/v1/orders
+  # Expects an `order` payload with nested `line_items_attributes`.
+  # Returns created order payload on success or validation errors.
   def create
     service = Orders::Create.new(order_params.to_h)
     result = service.call
@@ -18,6 +28,9 @@ class Api::V1::OrdersController < ApplicationController
     end
   end
 
+  # GET /api/v1/orders
+  # Uses Pagy when available; otherwise falls back to limit/offset.
+  # Supports query params: `page`, `limit`, `customer_id`, `status`.
   def index
     query = Orders::Query.new(params: params)
     if respond_to?(:pagy)
@@ -36,10 +49,13 @@ class Api::V1::OrdersController < ApplicationController
 
   private
 
+  # Strong params for order creation. Only allow the fields required by
+  # the service object. `line_items_attributes` accepts an array of items.
   def order_params
     params.require(:order).permit(:customer_id, :status, :discount_percentage, line_items_attributes: [:description, :unit_price_cents, :quantity, :discountable])
   end
 
+  # Build JSON-serializable payload for a single order.
   def order_payload(o)
     {
       id: o.id,
@@ -64,6 +80,7 @@ class Api::V1::OrdersController < ApplicationController
     }
   end
 
+  # Convert Pagy object into a simple meta hash for API responses.
   def pagy_meta(pagy)
     { page: pagy.page, items: pagy.items, pages: pagy.pages, total: pagy.count }
   end

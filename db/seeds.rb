@@ -1,3 +1,6 @@
+# Seed a small set of customers and a few example orders. The seeds are
+# idempotent: running `rails db:seed` multiple times will not create duplicate
+# customers because we use `find_or_create_by!` keyed on email.
 customers_data = [
   { name: "Acme Industries",            email: "facturas@acme.mx" },
   { name: "Tortillería El Sol",         email: "contabilidad@elsol.mx" },
@@ -14,7 +17,9 @@ end
 
 puts "Seeded #{Customer.count} customers."
 
-# Create some example orders using the Orders::Create service to ensure totals are calculated
+# Create some example orders using the Orders::Create service to ensure
+# totals and discount allocation logic are exercised the same way the
+# application will in production.
 puts "Creating example orders..."
 customers = Customer.limit(3).to_a
 
