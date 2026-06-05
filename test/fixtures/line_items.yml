@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  order: one
+  description: MyString
+  unit_price_cents: 
+  quantity: 1
+  discountable: false
+  subtotal_cents: 
+  discount_cents: 
+  total_cents: 
+
+two:
+  order: two
+  description: MyString
+  unit_price_cents: 
+  quantity: 1
+  discountable: false
+  subtotal_cents: 
+  discount_cents: 
+  total_cents: 

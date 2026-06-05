@@ -1,0 +1,57 @@
+
+# Ignore bundler config
+/.bundle
+/vendor/bundle
+
+# Ignore the default SQLite database
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Ignore all logfiles and tempfiles
+/log/*
+!/log/.keep
+/tmp
+!/tmp/.keep
+
+# Ignore uploaded files in development
+/public/system
+/public/uploads
+
+# Ignore storage (ActiveStorage) except keep
+/storage/*
+!/storage/.keep
+
+# Ignore node modules and Yarn/npm logs
+/node_modules/
+yarn-error.log*
+npm-debug.log*
+
+# Ignore asset packs and compiled assets
+/public/packs
+/public/packs-test
+/public/assets
+
+# Ignore Byebug history
+.byebug_history
+
+# Ignore dotenv files and environment overrides
+.env
+.env.*
+
+# Ignore master key for Rails credentials
+/config/master.key
+
+# Ignore IDE/editor directories and files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Ignore coverage and test temp files
+/coverage/
+/spec/tmp/
+
+# Misc
+.sass-cache
+*.orig

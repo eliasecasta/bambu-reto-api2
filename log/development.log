@@ -55,3 +55,154 @@ Completed 500 Internal Server Error in 47ms (ActiveRecord: 30.6ms (1 query, 0 ca
 NameError (uninitialized constant CustomersController::Order):
   
 app/controllers/customers_controller.rb:4:in 'CustomersController#show'
+  [1m[35mSQL (0.5ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35m (429.4ms)[0m  [1m[35mCREATE DATABASE "bambu_reto_api_development" ENCODING = 'unicode' /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35m (125.5ms)[0m  [1m[35mCREATE DATABASE "bambu_reto_api_test" ENCODING = 'unicode' /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (1.7ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='BambuRetoApi'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "customers" CASCADE /*application='BambuRetoApi'*/[0m
+  [1m[35m (11.6ms)[0m  [1m[35mCREATE TABLE "customers" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "email" character varying NOT NULL, "name" character varying NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='BambuRetoApi'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_customers_on_email" ON "customers" ("email") /*application='BambuRetoApi'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260521193507) /*application='BambuRetoApi'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (4.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-06-05 17:22:55.533964', '2026-06-05 17:22:55.533969') RETURNING "key" /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'a7e67592d5d8794eeb117a781230e153e1e4781f', '2026-06-05 17:22:55.548171', '2026-06-05 17:22:55.548175') RETURNING "key" /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (1.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (4.3ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'facturas@acme.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (1.2ms)[0m  [1m[32mINSERT INTO "customers" ("created_at", "email", "name", "updated_at") VALUES ('2026-06-05 17:22:55.833404', 'facturas@acme.mx', 'Acme Industries', '2026-06-05 17:22:55.833404') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (2.7ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (3.6ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'contabilidad@elsol.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.9ms)[0m  [1m[32mINSERT INTO "customers" ("created_at", "email", "name", "updated_at") VALUES ('2026-06-05 17:22:55.848631', 'contabilidad@elsol.mx', 'Tortillería El Sol', '2026-06-05 17:22:55.848631') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (3.0ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'pagos@cnorte.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.5ms)[0m  [1m[32mINSERT INTO "customers" ("created_at", "email", "name", "updated_at") VALUES ('2026-06-05 17:22:55.863029', 'pagos@cnorte.mx', 'Constructora Norte', '2026-06-05 17:22:55.863029') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (3.1ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'admin@aurora.cafe' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.6ms)[0m  [1m[32mINSERT INTO "customers" ("created_at", "email", "name", "updated_at") VALUES ('2026-06-05 17:22:55.875409', 'admin@aurora.cafe', 'Café Aurora', '2026-06-05 17:22:55.875409') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Exists? (3.2ms)[0m  [1m[34mSELECT 1 AS one FROM "customers" WHERE "customers"."email" = 'facturacion@smb.mx' LIMIT 1 /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Create (0.4ms)[0m  [1m[32mINSERT INTO "customers" ("created_at", "email", "name", "updated_at") VALUES ('2026-06-05 17:22:55.891459', 'facturacion@smb.mx', 'Servicios Médicos del Bajío', '2026-06-05 17:22:55.891459') RETURNING "id" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[36mCustomer Count (1.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "customers" /*application='BambuRetoApi'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-06-05 11:23:04 -0600
+  [1m[36mActiveRecord::SchemaMigration Load (1.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /home/elias/.rbenv/versions/3.4.0/lib/ruby/gems/3.4.0+1/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/elias/.rbenv/versions/3.4.0/lib/ruby/gems/3.4.0+1/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 3.0ms | GC: 0.0ms)
+Completed 200 OK in 82ms (Views: 31.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/icon.png" for 127.0.0.1 at 2026-06-05 11:23:04 -0600
+  
+ActionController::RoutingError (No route matches [GET] "/icon.png"):
+  
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_try_advisory_lock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (2.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='BambuRetoApi'*/[0m
+Migrating to CreateOrders (20260605174548)
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[35m (22.1ms)[0m  [1m[35mCREATE TABLE "orders" ("id" bigserial primary key, "customer_id" integer, "status" character varying, "discount_percentage" integer, "subtotal_cents" bigint, "discount_cents" bigint, "total_cents" bigint, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (2.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260605174548') RETURNING "version" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (7.9ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+Migrating to CreateLineItems (20260605174620)
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='BambuRetoApi'*/[0m
+  [1m[35m (13.5ms)[0m  [1m[35mCREATE TABLE "line_items" ("id" bigserial primary key, "order_id" bigint NOT NULL, "description" character varying, "unit_price_cents" bigint, "quantity" integer, "discountable" boolean, "subtotal_cents" bigint, "discount_cents" bigint, "total_cents" bigint, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_2dc2e5c22c"
+FOREIGN KEY ("order_id")
+  REFERENCES "orders" ("id")
+) /*application='BambuRetoApi'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_line_items_on_order_id" ON "line_items" ("order_id") /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260605174620') RETURNING "version" /*application='BambuRetoApi'*/[0m
+  [1m[36mTRANSACTION (3.9ms)[0m  [1m[35mCOMMIT /*application='BambuRetoApi'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[34mSELECT pg_advisory_unlock(841857801155189280) /*application='BambuRetoApi'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.6ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.8ms)[0m  [1m[35mSET search_path TO public /*application='BambuRetoApi'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='BambuRetoApi'*/[0m
+Started GET "/api/v1/orders" for 127.0.0.1 at 2026-06-05 11:49:40 -0600
+  [1m[36mActiveRecord::SchemaMigration Load (2.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='BambuRetoApi'*/[0m
+  
+AbstractController::ActionNotFound (The action 'index' could not be found for Api::V1::OrdersController):
+  
+actionpack (8.1.3) lib/abstract_controller/base.rb:149:in 'AbstractController::Base#process'
+actionview (8.1.3) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.3) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.3) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.3) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.3) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.3) lib/rails/engine/lazy_route_set.rb:60:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.6) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.6) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.6) lib/rack/head.rb:15:in 'Rack::Head#call'
+activerecord (8.1.3) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.3) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.3) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.3) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.3) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.6) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.3) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.6) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.3) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.3) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.0.1) lib/puma/configuration.rb:305:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.0.1) lib/puma/response.rb:79:in 'block in Puma::Response#handle_request'
+puma (8.0.1) lib/puma/thread_pool.rb:434:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.0.1) lib/puma/response.rb:78:in 'Puma::Response#handle_request'
+puma (8.0.1) lib/puma/server.rb:508:in 'Puma::Server#process_client'
+puma (8.0.1) lib/puma/server.rb:263:in 'block in Puma::Server#run'
+puma (8.0.1) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-06-05 11:49:40 -0600
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/customers" for 127.0.0.1 at 2026-06-05 11:50:33 -0600
+  
+ActionController::RoutingError (No route matches [GET] "/customers"):
+  
+Started GET "/customers/1" for 127.0.0.1 at 2026-06-05 11:50:51 -0600
+Processing by CustomersController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mCustomer Load (1.7ms)[0m  [1m[34mSELECT "customers".* FROM "customers" WHERE "customers"."id" = 1 LIMIT 1 /*action='show',application='BambuRetoApi',controller='customers'*/[0m
+  ↳ app/controllers/customers_controller.rb:3:in 'CustomersController#show'
+  [1m[36mOrder Load (2.5ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."customer_id" = 1 ORDER BY "orders"."created_at" DESC LIMIT 10 /*action='show',application='BambuRetoApi',controller='customers'*/[0m
+  ↳ app/controllers/customers_controller.rb:7:in 'Enumerable#map'
+Completed 200 OK in 236ms (Views: 1.7ms | ActiveRecord: 100.9ms (2 queries, 0 cached) | GC: 86.4ms)
+
+

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer_id: 1
+  status: MyString
+  discount_percentage: 1
+  subtotal_cents: 
+  discount_cents: 
+  total_cents: 
+
+two:
+  customer_id: 1
+  status: MyString
+  discount_percentage: 1
+  subtotal_cents: 
+  discount_cents: 
+  total_cents: 
